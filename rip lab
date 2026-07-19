@@ -1,0 +1,129 @@
+# Cisco Packet Tracer RIP Routing Lab
+
+## Overview
+
+This project demonstrates the configuration of the Routing Information Protocol (RIP Version 2) using Cisco Packet Tracer.
+
+The lab consists of two routers connected together, each serving a separate LAN. RIP is configured to enable dynamic route exchange, allowing devices on different networks to communicate.
+
+---
+
+## Network Topology
+
+                    Router-to-Router Link
+                 10.0.0.0/30 Network
+        ┌──────────────────────────────────┐
+        │                                  │
+   G0/0 │ 10.0.0.1              10.0.0.2 │ G0/0
+   ┌────▼────┐====================┌────▼────┐
+   │ Router0 │                    │ Router1 │
+   └────┬────┘                    └────┬────┘
+        │ G0/1                         │ G0/1
+        │                              │
+ 192.168.1.1/24                  192.168.2.1/24
+        │                              │
+   ┌────▼────┐                    ┌────▼────┐
+   │ Switch0 │                    │ Switch1 │
+   └───┬──┬──┘                    └──┬──┬───┘
+       │  │                           │  │
+       │  │                           │  │
+   ┌───▼┐ ┌▼───┐                  ┌───▼┐ ┌▼───┐
+   │PC0 │ │PC1 │                  │PC2 │ │PC3 │
+   └────┘ └────┘                  └────┘ └────┘
+
+PC0 : 192.168.1.10/24         PC2 : 192.168.2.10/24
+PC1 : 192.168.1.11/24         PC3 : 192.168.2.11/24
+
+Default Gateway:
+Left LAN  : 192.168.1.1
+Right LAN : 192.168.2.1
+
+## IP Addressing
+
+| Device | Interface | IP Address |
+|----------|------------|---------------|
+| Router0 | G0/0 | 10.0.0.1/30 |
+| Router0 | G0/1 | 192.168.1.1/24 |
+| Router1 | G0/0 | 10.0.0.2/30 |
+| Router1 | G0/1 | 192.168.2.1/24 |
+
+---
+
+## Technologies Used
+
+- Cisco Packet Tracer
+- RIP Version 2
+- IPv4
+- Cisco IOS CLI
+
+---
+
+## Configuration
+
+### Router0
+
+```bash
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.1.0
+```
+
+### Router1
+
+```bash
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.2.0
+```
+
+---
+
+## Verification
+
+```
+show ip route
+show ip protocols
+ping
+```
+
+---
+
+## Results
+
+✔ Dynamic routing configured successfully
+
+✔ Both LANs communicate through RIP
+
+✔ Routing tables updated automatically
+
+---
+
+What is RIP (Routing Information Protocol)?
+
+Routing Information Protocol (RIP) is a dynamic routing protocol that enables routers to automatically exchange routing information and
+determine the best path for forwarding data between different networks.RIP uses hop count as its routing metric, where the path with the 
+fewest number of router hops is chosen as the best route. The maximum hop count supported by RIP is 15; a hop count of 16 indicates that
+the destination is unreachable.
+
+Advantages of RIP
+*Easy to configure and manage.
+*Automatically updates routing tables when the network changes.
+*Suitable for small networks.
+*Supported by most Cisco routers and networking devices.
+*Reduces the need for manual static route configuration.
+
+Disadvantages of RIP
+*Supports a maximum of 15 hops, making it unsuitable for large networks.
+*Slow convergence, so it takes longer to adapt to network changes.
+*Uses hop count only and does not consider bandwidth, delay, or link quality.
+*Sends periodic routing updates every 30 seconds, which increases network traffic.
+*Not recommended for large or enterprise networks due to scalability limitations.
+
+Example Use Case
+
+A small company with two or three branch offices can use RIP to automatically share routes between routers, allowing computers in
+different offices to communicate without configuring static routes on every router.
